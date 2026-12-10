@@ -1,6 +1,6 @@
 # Actualizar a una versión nueva de OpenWrt
 
-Todo se compila en GitHub, sin instalar nada en la PC. No hay que editar ningún archivo.
+Todo se compila en GitHub, sin instalar nada en la PC. No hay que editar ningún archivo. Probado de punta a punta el 10/12/2026: tardó 58 minutos.
 
 1. Abrí [Actions → Build firmware](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/actions/workflows/build.yml) y apretá **Run workflow**. Dejá la versión vacía para usar la última estable.
 2. Esperá cerca de una hora, hasta que quede en verde. Compila el firmware y lo prueba en un emulador.
