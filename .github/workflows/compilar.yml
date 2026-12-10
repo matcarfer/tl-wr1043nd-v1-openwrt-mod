@@ -25,7 +25,7 @@ jobs:
           echo 'FEATURES += low_mem small_flash' > /tmp/f
           sed -i '/^BOARDNAME/r /tmp/f' ow/target/linux/ath79/generic/target.mk
           cp -r files ow/files
-          chmod 755 ow/files/usr/bin/wifi-ap
+          chmod 755 ow/files/usr/bin/wifi-ap ow/files/usr/bin/ip-ap
           chmod 644 ow/files/etc/uci-defaults/90-ap
           cp config.seed ow/.config
           cd ow

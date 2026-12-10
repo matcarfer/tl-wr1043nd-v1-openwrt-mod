@@ -1,0 +1,32 @@
+#!/bin/sh
+# Configura la IP del equipo
+valida() {
+	echo "$1" | grep -qE '^([0-9]{1,3}\.){3}[0-9]{1,3}$' || return 1
+	for n in $(echo "$1" | tr . ' '); do [ "$n" -le 255 ] || return 1; done
+}
+
+echo "IP actual: $(ifstatus lan | jsonfilter -e '@["ipv4-address"][0].address')"
+printf 'IP fija (Enter = automatica por DHCP): '; read -r ip
+if [ -z "$ip" ]; then
+	uci -q delete network.lan.ipaddr
+	uci -q delete network.lan.netmask
+	uci -q delete network.lan.gateway
+	uci -q delete network.lan.dns
+	uci set network.lan.proto=dhcp
+else
+	valida "$ip" || { echo "IP no valida."; exit 1; }
+	case "$ip" in 192.168.77.*) echo "Esa red esta reservada para la IP de rescate."; exit 1 ;; esac
+	printf 'Mascara [255.255.255.0]: '; read -r mask
+	valida "${mask:=255.255.255.0}" || { echo "Mascara no valida."; exit 1; }
+	printf 'IP del router principal: '; read -r gw
+	valida "$gw" || { echo "IP no valida."; exit 1; }
+	[ "$ip" != "$gw" ] || { echo "No puede ser la misma IP que la del router principal."; exit 1; }
+	uci set network.lan.proto=static
+	uci set network.lan.ipaddr="$ip"
+	uci set network.lan.netmask="$mask"
+	uci set network.lan.gateway="$gw"
+	uci set network.lan.dns="$gw"
+fi
+uci commit network
+echo "Listo. Si se corta la conexion, entra de nuevo por la IP nueva${ip:+: $ip}"
+( sleep 1; /etc/init.d/network reload ) >/dev/null 2>&1 &

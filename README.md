@@ -4,7 +4,7 @@ OpenWrt 25.12.6 reducido al mínimo para el **TP-Link TL-WR1043ND v1** (8 MB de 
 
 **Trae:** WiFi 2,4 GHz (WPA2), switch gigabit de 5 puertos (WAN incluido) y SSH.
 
-**No trae:** panel web, firewall, NAT, servidor DHCP/DNS, PPPoE, IPv6, USB ni gestor de paquetes.
+**No trae:** panel web, firewall, NAT, servidor DHCP/DNS, PPPoE, USB ni gestor de paquetes.
 
 ## Compilar
 
@@ -15,7 +15,10 @@ Actions → Compilar → Run workflow. El resultado queda como archivo adjunto d
 1. Copiar el `sysupgrade.bin` al router y verificar su SHA-256.
 2. Instalarlo sin conservar la configuración: `sysupgrade -n /tmp/fw.bin`
 3. Conectar cualquier puerto al router principal. El equipo toma la IP por DHCP (nombre `WR1043ND`).
-4. Entrar por SSH como `root`, poner clave con `passwd` y configurar el WiFi con `wifi-ap`.
+4. Entrar por SSH como `root` y configurar:
+   - `passwd`: clave del equipo
+   - `wifi-ap`: nombre, clave y canal del WiFi
+   - `ip-ap`: IP fija (opcional)
 
 **IP de rescate:** `192.168.77.1` (poner la PC en `192.168.77.2`, máscara `255.255.255.0`).
 
