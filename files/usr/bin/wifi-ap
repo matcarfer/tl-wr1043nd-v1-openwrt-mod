@@ -9,12 +9,20 @@ printf 'Clave (8 a 63 caracteres): '; IFS= read -r key
 [ ${#key} -ge 8 ] && [ ${#key} -le 63 ] || { echo "La clave debe tener entre 8 y 63 caracteres."; exit 1; }
 printf 'Canal [1, 6 u 11; Enter = 6]: '; read -r ch
 case "${ch:=6}" in 1|6|11) ;; *) echo "Canal no valido."; exit 1 ;; esac
+printf 'Ancho de canal en MHz [40 o 20; Enter = 40]: '; read -r bw
+case "${bw:=40}" in
+	20) ht=HT20 ;;
+	40) [ "$ch" = 11 ] && ht=HT40- || ht=HT40+ ;;
+	*) echo "Ancho no valido."; exit 1 ;;
+esac
 
 i=wireless.default_radio0
 uci set wireless.radio0.disabled=0
 uci set wireless.radio0.country=AR
 uci set wireless.radio0.channel="$ch"
-uci set wireless.radio0.htmode=HT20
+uci set wireless.radio0.htmode=$ht
+# Con 40 MHz, no bajar a 20 por las redes vecinas
+if [ "$bw" = 40 ]; then uci set wireless.radio0.noscan=1; else uci -q delete wireless.radio0.noscan; fi
 uci set $i=wifi-iface
 uci set $i.device=radio0
 uci set $i.network=lan
@@ -25,4 +33,4 @@ uci set "$i.key=$key"
 uci set $i.disabled=0
 uci commit wireless
 wifi reload
-echo "Listo: WiFi '$ssid' en el canal $ch."
+echo "Listo: WiFi '$ssid' en el canal $ch, $bw MHz."

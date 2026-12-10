@@ -17,7 +17,7 @@ Actions → Compilar → Run workflow. El resultado queda como archivo adjunto d
 3. Conectar cualquier puerto al router principal. El equipo toma la IP por DHCP (nombre `WR1043ND`).
 4. Entrar por SSH como `root` y configurar:
    - `passwd`: clave del equipo
-   - `wifi-ap`: nombre, clave y canal del WiFi
+   - `wifi-ap`: nombre, clave, canal y ancho (40 o 20 MHz) del WiFi
    - `ip-ap`: IP fija (opcional)
 
 **IP de rescate:** `192.168.77.1` (poner la PC en `192.168.77.2`, máscara `255.255.255.0`).
