@@ -39,10 +39,12 @@ Hace falta que el equipo ya tenga OpenWrt. Son unos 10 minutos.
 | Documento | Para qué |
 |---|---|
 | **[Guía de uso](docs/GUIA.md)** | Entrar, cambiar WiFi, clave, canal, ancho, IP, y resolver problemas |
+| [Potencia](docs/POTENCIA.md) | Cuánta tiene, cuánta se puede y si conviene |
 | [Antes y después](docs/ANTES-Y-DESPUES.md) | Qué cambió respecto del OpenWrt oficial |
 | [Pruebas](docs/PRUEBAS.md) | Qué se probó, con resultados |
 | [Rescate](RESCATE.md) | Si el router no arranca o no aparece |
 | [Documento técnico](docs/TECNICO.md) | Cómo está hecho y cómo compilarlo |
+| [Cambios](docs/CAMBIOS.md) | Qué trae cada versión |
 | [Pendientes](PENDIENTE.md) | Lo que falta |
 
 ## Licencia

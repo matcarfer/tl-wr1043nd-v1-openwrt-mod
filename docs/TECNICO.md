@@ -47,6 +47,7 @@ Lista completa: [paquetes](../firmware/25.12.6-ap-paquetes.txt) y [configuració
 | [`config.seed`](../config.seed) | Qué paquetes entran y cuáles no |
 | [`files/etc/config/network`](../files/etc/config/network) | Red y switch |
 | [`files/etc/uci-defaults/90-ap`](../files/etc/uci-defaults/90-ap) | Primer arranque: nombre, zona horaria, país |
+| [`parches/wireless-regdb/`](../parches/wireless-regdb/) | Tope de potencia de Argentina: 24 dBm |
 | [`files/usr/bin/wifi-ap`](../files/usr/bin/wifi-ap) | Asistente de WiFi |
 | [`files/usr/bin/ip-ap`](../files/usr/bin/ip-ap) | Asistente de IP |
 | [`emulador/`](../emulador/) | Configuración y prueba en QEMU |
