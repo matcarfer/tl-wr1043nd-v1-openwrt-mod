@@ -18,4 +18,11 @@ En preparación, en la rama `firmware-2` ([qué cambia](CAMBIOS.md)). Falta:
 
 Mientras tanto, el equipo usa la 25.12.6 con 20 dBm y `disassoc_low_ack=0`, aplicados a mano el 10/12/2026.
 
+## Compilación siguiente
+
+Es cosmético y no frena la 25.12.6-2:
+
+1. Preguntas de `wifi-ap` e `ip-ap` en inglés.
+2. Comentarios del código, compilación y prueba del emulador en inglés.
+
 **Descartado:** drivers del kernel sin uso, NTP, IPv6 y mensajes del kernel. Tampoco van panel web, NAS, USB, WPA3 ni función para el botón QSS.

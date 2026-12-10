@@ -1,6 +1,6 @@
 <h1 align="center">TL-WR1043ND v1: access point y switch</h1>
 
-<h2 align="center"><a href="https://github.com/matcarfer/wr1043nd-v1-ap/releases/download/v25.12.6/wr1043nd-v1-ap-25.12.6-sysupgrade.bin">⬇ Descargar firmware 25.12.6</a></h2>
+<h2 align="center"><a href="https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/releases/download/v25.12.6/wr1043nd-v1-ap-25.12.6-sysupgrade.bin">⬇ Descargar firmware 25.12.6</a></h2>
 
 <p align="center">
   <b>Español</b> · <a href="README.md">English</a><br><br>

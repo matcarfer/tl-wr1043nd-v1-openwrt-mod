@@ -18,4 +18,11 @@ In preparation, on the `firmware-2` branch ([what changes](CHANGELOG.md)). Left 
 
 Meanwhile, the device runs 25.12.6 with 20 dBm and `disassoc_low_ack=0`, set by hand on 2026-12-10.
 
+## Next build after that
+
+Cosmetic, so it does not hold up 25.12.6-2:
+
+1. `wifi-ap` and `ip-ap` prompts in English.
+2. Code comments, build workflows and emulator test in English.
+
 **Ruled out:** unused kernel drivers, NTP, IPv6 and kernel messages. Also no web interface, NAS, USB, WPA3 or QSS button function.
