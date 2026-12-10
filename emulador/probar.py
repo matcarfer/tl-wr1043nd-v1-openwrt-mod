@@ -18,10 +18,10 @@ n = 0
 def sh(cmd, t=120):
     global n
     n += 1
-    q.sendline(f'{cmd}; echo "FIN""_{n}_$?_"')
-    q.expect(rf'FIN_{n}_(\d+)_', timeout=t)
-    rc = int(q.match.group(1))
-    return rc, q.before.split('\n', 1)[-1].strip()
+    # Las comillas evitan confundir el eco del comando con su salida
+    q.sendline(f'echo "INI""_{n}_"; {cmd}; echo "FIN""_{n}_$?_"')
+    q.expect(rf'INI_{n}_(.*?)FIN_{n}_(\d+)_', timeout=t)
+    return int(q.match.group(2)), q.match.group(1).strip()
 
 def ok(nombre, bien, det=''):
     res.append((nombre, bool(bien), det))
@@ -53,7 +53,9 @@ try:
     ok('Arranca con 32 MB', True, sh('uname -r')[1])
     ok('IP por DHCP', espera('ifstatus lan | grep -q 10.0.2.15'))
     ok('IP de rescate', espera('ifstatus rescate | grep -q 192.168.77.1'))
-    ok('WiFi apagado de fabrica', sh('test "$(uci get wireless.radio0.disabled)" = 1')[0] == 0)
+    ok('WiFi apagado de fabrica', sh('uci show wireless | grep -q "radio0.disabled=.1"; ')[0] == 0)
+    # Las placas simuladas son de doble banda; el router real es solo 2,4 GHz
+    sh('uci set wireless.radio0.band=2g; uci set wireless.radio1.band=2g; uci commit wireless')
     mem('Recien arrancado')
     r = subprocess.run(SSH + ['echo hola'], capture_output=True, text=True, timeout=90)
     ok('SSH', 'hola' in r.stdout, r.stderr.strip()[-80:] if 'hola' not in r.stdout else '')
@@ -68,6 +70,8 @@ try:
        "uci set wireless.default_radio1.ssid='Prueba AP'; uci set wireless.default_radio1.encryption=psk2; "
        "uci set wireless.default_radio1.key=clave12345; uci set wireless.default_radio1.disabled=0; uci commit wireless; wifi reload")
     ok('Un cliente se conecta (WPA2, 20 MHz)', cliente())
+    if not res[-1][1]:
+        print(sh('logread | tail -n 60; uci show wireless; ubus list; ip link', 60)[1])
     mem('WiFi prendido')
     sh("printf 'Prueba AP\\nclave12345\\n11\\n40\\n' | wifi-ap; uci set wireless.radio1.channel=11; uci commit wireless; wifi reload")
     ok('wifi-ap: cambia a 40 MHz', sh('test "$(uci get wireless.radio0.htmode)" = HT40-')[0] == 0)
@@ -96,6 +100,14 @@ try:
     o = sh("dmesg | grep -ciE 'out of memory|oom-kill|page allocation failure'")[1]
     ok('Sin errores de memoria', o.strip() == '0', o.strip())
     mem('Al final')
+    print(sh('for p in hostapd wpa_supplicant urngd ntpd netifd; do for i in $(pidof $p); do echo $p; grep -E "VmRSS|RssAnon" /proc/$i/status; done; done')[1])
+    sh('uci -q delete wireless.default_radio1; uci set wireless.radio1.disabled=1; uci commit wireless; wifi reload; sleep 10')
+    mem('Solo el access point')
+    sh('rm /usr/sbin/wpa_supplicant; /etc/init.d/wpad restart; sleep 8; wifi; sleep 15')
+    mem('Sin cliente de WiFi')
+    ok('El WiFi sigue andando sin el cliente', espera("ubus list | grep -q '^hostapd\\.phy'", 40))
+    sh('/etc/init.d/urngd stop; sleep 3')
+    mem('Sin cliente de WiFi ni urngd')
     print(sh('ps w; lsmod', 60)[1])
 except Exception as e:
     ok('Prueba completa', False, f'{type(e).__name__}')
