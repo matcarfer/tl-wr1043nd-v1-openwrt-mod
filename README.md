@@ -6,6 +6,8 @@ OpenWrt 25.12.6 (y 24.10.8 como respaldo) reducido al mínimo para el **TP-Link 
 
 **No trae:** panel web, firewall, NAT, servidor DHCP/DNS, PPPoE, USB ni gestor de paquetes.
 
+**Estado y próximos pasos:** [PENDIENTE.md](PENDIENTE.md). Firmwares ya compilados: [firmware/](firmware/).
+
 ## Compilar
 
 Actions → Compilar → Run workflow. Compila las dos versiones y las prueba en un emulador (QEMU, MIPS 24Kc, 32 MB). Los archivos quedan adjuntos a esa ejecución.
