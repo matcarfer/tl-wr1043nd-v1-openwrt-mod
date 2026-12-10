@@ -1,0 +1,28 @@
+#!/bin/sh
+# Configura el WiFi del access point
+uci -q get wireless.radio0 >/dev/null || wifi config
+uci -q get wireless.radio0 >/dev/null || { echo "No se detecta la placa WiFi."; exit 1; }
+
+printf 'Nombre del WiFi: '; IFS= read -r ssid
+[ -n "$ssid" ] || { echo "El nombre no puede quedar vacio."; exit 1; }
+printf 'Clave (8 a 63 caracteres): '; IFS= read -r key
+[ ${#key} -ge 8 ] && [ ${#key} -le 63 ] || { echo "La clave debe tener entre 8 y 63 caracteres."; exit 1; }
+printf 'Canal [1, 6 u 11; Enter = 6]: '; read -r ch
+case "${ch:=6}" in 1|6|11) ;; *) echo "Canal no valido."; exit 1 ;; esac
+
+i=wireless.default_radio0
+uci set wireless.radio0.disabled=0
+uci set wireless.radio0.country=AR
+uci set wireless.radio0.channel="$ch"
+uci set wireless.radio0.htmode=HT20
+uci set $i=wifi-iface
+uci set $i.device=radio0
+uci set $i.network=lan
+uci set $i.mode=ap
+uci set "$i.ssid=$ssid"
+uci set $i.encryption=psk2
+uci set "$i.key=$key"
+uci set $i.disabled=0
+uci commit wireless
+wifi reload
+echo "Listo: WiFi '$ssid' en el canal $ch."

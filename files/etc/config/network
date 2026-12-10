@@ -1,0 +1,32 @@
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	list ipaddr '127.0.0.1/8'
+
+# Los 5 puertos (0 = WAN, 1-4 = LAN) trabajan como un solo switch
+config switch
+	option name 'switch0'
+	option reset '1'
+	option enable_vlan '1'
+
+config switch_vlan
+	option device 'switch0'
+	option vlan '1'
+	option ports '0 1 2 3 4 5t'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth0.1'
+
+# IP asignada por el router principal
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'dhcp'
+	option hostname 'WR1043ND'
+
+# IP fija de rescate, siempre disponible
+config interface 'rescate'
+	option device 'br-lan'
+	option proto 'static'
+	list ipaddr '192.168.77.1/24'

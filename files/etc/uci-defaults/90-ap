@@ -1,0 +1,10 @@
+[ "$(uci -q get system.@system[0].hostname)" = "OpenWrt" ] && {
+	uci set system.@system[0].hostname='WR1043ND'
+	uci set system.@system[0].timezone='<-03>3'
+	uci commit system
+}
+uci -q get wireless.radio0 >/dev/null && {
+	[ -n "$(uci -q get wireless.radio0.country)" ] || uci set wireless.radio0.country='AR'
+	uci commit wireless
+}
+exit 0
