@@ -186,7 +186,7 @@ El equipo ya tiene que tener OpenWrt. **Antes, hacé las copias de [RESCATE.md](
 1. Copialo al router:
 
    ```
-   scp -O wr1043nd-v1-ap-25.12.6-2-sysupgrade.bin root@IP_DEL_EQUIPO:/tmp/fw.bin
+   scp -O wr1043nd-v1-ap-sysupgrade.bin root@IP_DEL_EQUIPO:/tmp/fw.bin
    ```
 
 2. Entrá con `ssh root@IP_DEL_EQUIPO` y verificá:
@@ -196,11 +196,7 @@ El equipo ya tiene que tener OpenWrt. **Antes, hacé las copias de [RESCATE.md](
    sysupgrade -T /tmp/fw.bin && echo BIEN
    ```
 
-   El primero tiene que dar **exactamente** esto, y el segundo `BIEN`:
-
-   ```
-   531210bcfecd731dfd01fedcf75fb8f8fa589a2de58f0439befe5948486bf8da
-   ```
+   El primero tiene que coincidir con la línea `sysupgrade` de [SHA256SUMS.txt](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/releases/latest/download/SHA256SUMS.txt), y el segundo dar `BIEN`.
 
 3. Instalá. **No cortes la luz.** Se borra la configuración:
 

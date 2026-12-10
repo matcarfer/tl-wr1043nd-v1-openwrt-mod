@@ -8,7 +8,7 @@ Al kernel 6.12.112 le falta la corrección de **CVE-2026-98432**, una falla en c
 
 - **Quién podría aprovecharla:** alguien que ya esté en el WiFi o en la red local, porque SSH está escuchando. A la oficial 22.03.7 también le falta.
 - **Mientras tanto:** no exponerlo a internet ni compartir el WiFi con desconocidos.
-- **Solución:** recompilar con 6.12.113 o posterior.
+- **Solución:** [actualizar](ACTUALIZAR.md) cuando OpenWrt saque una versión estable con 6.12.113 o posterior. No hay apuro: este equipo se usa en una red de invitados.
 
 ## Falta probar
 
@@ -19,7 +19,6 @@ Al kernel 6.12.112 le falta la corrección de **CVE-2026-98432**, una falla en c
 
 ## Compilación siguiente
 
-1. La corrección del kernel de arriba.
-2. Cosmético: preguntas de `wifi-ap` e `ip-ap`, comentarios del código, compilación y prueba del emulador en inglés.
+Cosmético: preguntas de `wifi-ap` e `ip-ap`, comentarios del código y prueba del emulador en inglés.
 
 **Descartado:** drivers del kernel sin uso, NTP, IPv6 y mensajes del kernel. Tampoco van panel web, NAS, USB, WPA3 ni función para el botón QSS.

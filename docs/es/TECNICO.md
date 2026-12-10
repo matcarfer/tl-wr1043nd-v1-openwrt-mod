@@ -20,7 +20,7 @@
 | WiFi | mac80211/ath9k 6.18.55, `hostapd-mini` |
 | SSH | Dropbear 2025.89 |
 
-Lista completa: [paquetes](../../firmware/25.12.6-2-ap-packages.txt) y [configuración de compilación](../../firmware/25.12.6-2-ap-config.txt).
+Lista completa: [paquetes](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/releases/latest/download/packages.txt) y [configuración de compilación](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/releases/latest/download/config.txt).
 
 ## Particiones
 
@@ -55,15 +55,16 @@ Lista completa: [paquetes](../../firmware/25.12.6-2-ap-packages.txt) y [configur
 
 ## Compilar
 
-Actions → **Compilar** → Run workflow (tarda cerca de una hora):
+Los pasos están en [Actualizar](ACTUALIZAR.md). Lo que hace [`build.yml`](../../.github/workflows/build.yml), en cerca de una hora:
 
-1. Baja OpenWrt por su etiqueta (`v25.12.6`).
+1. Elige el último OpenWrt estable, o el que se pida, y lo baja por su etiqueta.
 2. Copia `files/`, aplica `config.seed` y agrega `low_mem small_flash`, los ajustes de OpenWrt para equipos con poca memoria.
 3. Corta si un paquete pedido no entró, o si entró uno excluido.
 4. Compila dos imágenes: la del router y una equivalente para QEMU (placa Malta).
 5. Corre [`probar.py`](../../emulador/probar.py) en el emulador.
+6. Si todo pasa, crea una release en borrador.
 
-**Probar** repite solo el paso 5 sobre una compilación hecha. Los archivos quedan adjuntos a la ejecución.
+La release lleva el número de OpenWrt; si ese ya existe, agrega `-2`, `-3`, etcétera.
 
 El `sysupgrade.bin` es para instalar desde OpenWrt; el `factory.bin`, solo para rescate por TFTP o cable serie.
 

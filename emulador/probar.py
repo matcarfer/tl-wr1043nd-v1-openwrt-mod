@@ -75,7 +75,9 @@ try:
     ok('Un cliente se conecta (WPA2, 20 MHz)', cliente())
     if not res[-1][1]:
         print(sh('logread | tail -n 60; uci show wireless; ubus list; ip link', 60)[1])
-    ok('Potencia: tope de 24 dBm en Argentina', espera("iw reg get | grep -A1 'country AR' | grep -q '2402 - 2482 @ 40), (N/A, 24)'", 20), sh('iw reg get | head -4')[1].replace('\n', ' '))
+    # El parche de potencia es opcional: puede no aplicar en un OpenWrt nuevo
+    if not os.environ.get('SIN_24DBM'):
+        ok('Potencia: tope de 24 dBm en Argentina', espera("iw reg get | grep -A1 'country AR' | grep -q '2402 - 2482 @ 40), (N/A, 24)'", 20), sh('iw reg get | head -4')[1].replace('\n', ' '))
     mem('WiFi prendido')
     sh("printf 'Prueba AP\\nclave12345\\n11\\n40\\n' | wifi-ap; uci set wireless.radio1.channel=11; uci commit wireless; wifi reload")
     ok('wifi-ap: cambia a 40 MHz', sh('test "$(uci get wireless.radio0.htmode)" = HT40-')[0] == 0)

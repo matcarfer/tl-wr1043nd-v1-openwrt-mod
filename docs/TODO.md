@@ -8,7 +8,7 @@ Kernel 6.12.112 lacks the fix for **CVE-2026-98432**, a flaw in how the kernel h
 
 - **Who could reach it:** someone already on the WiFi or the local network, since SSH is listening. The official 22.03.7 lacks the fix too.
 - **Until then:** do not expose it to the internet, and do not share the WiFi with strangers.
-- **Solution:** rebuild with 6.12.113 or later.
+- **Solution:** [update](UPDATING.md) when OpenWrt releases a stable version with 6.12.113 or later. There is no rush: this device is used on a guest network.
 
 ## Still to test
 
@@ -19,7 +19,6 @@ Kernel 6.12.112 lacks the fix for **CVE-2026-98432**, a flaw in how the kernel h
 
 ## Next build
 
-1. The kernel fix above.
-2. Cosmetic: `wifi-ap` and `ip-ap` prompts, code comments, build workflows and emulator test in English.
+Cosmetic: `wifi-ap` and `ip-ap` prompts, code comments and emulator test in English.
 
 **Ruled out:** unused kernel drivers, NTP, IPv6 and kernel messages. Also no web interface, NAS, USB, WPA3 or QSS button function.

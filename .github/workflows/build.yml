@@ -1,0 +1,183 @@
+name: Build firmware
+run-name: Build OpenWrt ${{ inputs.version || 'latest' }}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: OpenWrt version (empty = latest stable)
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency: build
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    outputs:
+      openwrt: ${{ steps.v.outputs.openwrt }}
+      mod: ${{ steps.v.outputs.mod }}
+    steps:
+      - id: v
+        env:
+          WANTED: ${{ inputs.version }}
+        run: |
+          set -o pipefail
+          v="${WANTED#v}"
+          [ -n "$v" ] || v=$(curl -fsSL --retry 3 https://downloads.openwrt.org/.versions.json | jq -er .stable_version)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$ ]] || { echo "::error::Invalid version: $v"; exit 1; }
+          git ls-remote --exit-code --tags https://github.com/openwrt/openwrt.git "refs/tags/v$v" >/dev/null || { echo "::error::OpenWrt has no version $v"; exit 1; }
+          # 25.12.7 the first time; then 25.12.7-2, 25.12.7-3...
+          tags=$(git ls-remote --tags --refs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" | sed 's|.*refs/tags/v||')
+          mod=$v; n=1
+          while grep -qxF "$mod" <<< "$tags"; do n=$((n+1)); mod=$v-$n; done
+          echo "openwrt=$v" >> "$GITHUB_OUTPUT"
+          echo "mod=$mod" >> "$GITHUB_OUTPUT"
+          echo "OpenWrt **$v**, release **$mod**" >> "$GITHUB_STEP_SUMMARY"
+  build:
+    name: build (${{ matrix.target }})
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      VERSION: ${{ needs.version.outputs.openwrt }}
+      MOD: ${{ needs.version.outputs.mod }}
+      TARGET: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [router, emulator]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dependencies and disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang flex bison g++ gawk gettext git libncurses-dev libssl-dev python3-setuptools rsync swig unzip zlib1g-dev file wget zstd
+      - name: Get OpenWrt
+        run: git clone --depth 1 -b "v$VERSION" https://github.com/openwrt/openwrt.git ow
+      - name: Configure
+        run: |
+          cp -r files ow/files
+          echo "$MOD" > ow/files/etc/ap-version
+          if [ "$TARGET" = router ]; then
+            cp config.seed seed
+            t=ow/target/linux/ath79/generic/target.mk
+          else
+            # Same packages, on QEMU's Malta board
+            grep -vE 'CONFIG_TARGET_|rtl8366rb|ath9k=|gpio-button' config.seed > seed
+            cat emulador/config.seed >> seed
+            t=ow/target/linux/malta/be/target.mk
+            sed -i "s/eth0\.1/eth0/" ow/files/etc/config/network
+          fi
+          # OpenWrt's own settings for low-memory devices
+          echo 'FEATURES += low_mem small_flash' > /tmp/f
+          sed -i '/^BOARDNAME/r /tmp/f' "$t"
+          grep -q low_mem "$t" || { echo "::error::OpenWrt changed $t: the low-memory settings could not be added"; exit 1; }
+          chmod 755 ow/files/usr/bin/*
+          chmod 644 ow/files/etc/uci-defaults/90-ap ow/files/etc/ap-version
+          cp seed ow/.config
+          cd ow
+          make defconfig
+          ./scripts/diffconfig.sh
+          ok=1
+          while read -r l; do
+            case "$l" in
+              CONFIG_*=*) grep -qxF "$l" .config || { echo "::error::config.seed asks for this, but OpenWrt $VERSION no longer has it: $l"; ok=0; } ;;
+              '# CONFIG_'*) k=$(echo "$l" | cut -d' ' -f2); ! grep -q "^$k=y" .config || { echo "::error::config.seed excludes this, but it got in: $k"; ok=0; } ;;
+            esac
+          done < ../seed
+          [ $ok = 1 ]
+      - name: Download sources
+        run: cd ow && (make download -j8 || make download -j1 V=s)
+      - name: Argentina power limit
+        # Optional: if it no longer applies, the firmware is built with OpenWrt's own limit
+        run: |
+          mkdir -p regdb out
+          tar xf ow/dl/wireless-regdb-*.tar.* -C regdb --strip-components=1
+          if cat parches/wireless-regdb/*.patch | patch -d regdb -p1 --dry-run; then
+            mkdir -p ow/package/firmware/wireless-regdb/patches
+            cp parches/wireless-regdb/*.patch ow/package/firmware/wireless-regdb/patches/
+          else
+            echo "::warning::The 24 dBm patch no longer applies: built with OpenWrt's own limit for Argentina"
+            touch out/no-24dbm
+          fi
+      - name: Build
+        shell: bash
+        run: |
+          cd ow
+          make -j"$(nproc)" || { make -j1 V=s 2>&1 | tail -n 400; exit "${PIPESTATUS[0]}"; }
+      - name: Collect the result
+        run: |
+          cd ow/bin/targets/*/*
+          ls -l
+          cat *.manifest
+          cp *.manifest config.buildinfo sha256sums "$GITHUB_WORKSPACE/out/"
+          if [ "$TARGET" = router ]; then
+            cp *wr1043nd-v1*.bin "$GITHUB_WORKSPACE/out/"
+            ls "$GITHUB_WORKSPACE"/out/*squashfs-sysupgrade.bin "$GITHUB_WORKSPACE"/out/*squashfs-factory.bin
+          else
+            cp *vmlinux.elf *ext4*.img* "$GITHUB_WORKSPACE/out/"
+          fi
+          cd "$GITHUB_WORKSPACE/ow"
+          find build_dir -name vmlinux.elf -path '*/linux-*' -exec size {} + | tee ../out/kernel-size.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}
+          path: out
+          overwrite: true
+  test:
+    needs: [version, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: emulator
+          path: emu
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-mips python3-pexpect
+      - name: Test in QEMU
+        env:
+          MOD: ${{ needs.version.outputs.mod }}
+        run: |
+          gunzip -f emu/*.img.gz 2>/dev/null || true
+          [ ! -e emu/no-24dbm ] || export SIN_24DBM=1
+          python3 emulador/probar.py emu/*vmlinux.elf emu/*ext4*.img "$MOD"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test
+          overwrite: true
+          path: |
+            resultado.md
+            consola.log
+  draft:
+    name: draft release
+    needs: [version, test]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.version.outputs.openwrt }}
+      MOD: ${{ needs.version.outputs.mod }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: router
+          path: router
+      - name: Create the draft
+        run: |
+          mkdir rel
+          cp router/*squashfs-sysupgrade.bin rel/wr1043nd-v1-ap-sysupgrade.bin
+          cp router/*squashfs-factory.bin rel/wr1043nd-v1-ap-factory.bin
+          cp router/*.manifest rel/packages.txt
+          cp router/config.buildinfo rel/config.txt
+          (cd rel && sha256sum -b *.bin > SHA256SUMS.txt)
+          sed "s/@OPENWRT@/$VERSION/g" .github/release-notes.md > notes.md
+          # A re-run replaces its own draft, never a published release
+          if [ "$(gh release view "v$MOD" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then gh release delete "v$MOD" --yes; fi
+          gh release create "v$MOD" --draft --target "$GITHUB_SHA" --title "Firmware $MOD" --notes-file notes.md rel/*
+          { echo "## Draft v$MOD ready"; echo; echo "Install it on the router, try it, and then publish it: [releases]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases)"; } >> "$GITHUB_STEP_SUMMARY"

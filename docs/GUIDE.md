@@ -194,7 +194,7 @@ The router must already run OpenWrt. **First, make the backups in the [rescue pl
 1. Copy it to the router:
 
    ```
-   scp -O wr1043nd-v1-ap-25.12.6-2-sysupgrade.bin root@ROUTER_IP:/tmp/fw.bin
+   scp -O wr1043nd-v1-ap-sysupgrade.bin root@ROUTER_IP:/tmp/fw.bin
    ```
 
 2. Log in with `ssh root@ROUTER_IP` and check it:
@@ -204,11 +204,7 @@ The router must already run OpenWrt. **First, make the backups in the [rescue pl
    sysupgrade -T /tmp/fw.bin && echo GOOD
    ```
 
-   The first must print **exactly** this, and the second `GOOD`:
-
-   ```
-   531210bcfecd731dfd01fedcf75fb8f8fa589a2de58f0439befe5948486bf8da
-   ```
+   The first must match the `sysupgrade` line in [SHA256SUMS.txt](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/releases/latest/download/SHA256SUMS.txt), and the second must print `GOOD`.
 
 3. Install it. **Do not cut the power.** The configuration is erased:
 
