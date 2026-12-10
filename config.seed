@@ -2,7 +2,10 @@ CONFIG_TARGET_ath79=y
 CONFIG_TARGET_ath79_generic=y
 CONFIG_TARGET_ath79_generic_DEVICE_tplink_tl-wr1043nd-v1=y
 CONFIG_PACKAGE_kmod-ath9k=y
-CONFIG_PACKAGE_wpad-basic-mbedtls=y
+CONFIG_PACKAGE_hostapd-mini=y
+# CONFIG_PACKAGE_wpad-basic-mbedtls is not set
+# CONFIG_PACKAGE_urngd is not set
+# CONFIG_DROPBEAR_DBCLIENT is not set
 CONFIG_PACKAGE_kmod-switch-rtl8366rb=y
 CONFIG_PACKAGE_swconfig=y
 CONFIG_PACKAGE_dropbear=y

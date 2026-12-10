@@ -5,6 +5,9 @@
 }
 uci -q get wireless.radio0 >/dev/null && {
 	[ -n "$(uci -q get wireless.radio0.country)" ] || uci set wireless.radio0.country='AR'
+	[ -n "$(uci -q get wireless.radio0.txpower)" ] || uci set wireless.radio0.txpower='20'
+	# No echar a los equipos que confirman mal los datos (por ejemplo, Chromecast)
+	uci -q get wireless.default_radio0 >/dev/null && uci set wireless.default_radio0.disassoc_low_ack='0'
 	uci commit wireless
 }
 exit 0
