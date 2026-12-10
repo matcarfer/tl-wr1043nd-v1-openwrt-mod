@@ -24,6 +24,10 @@ Actions → Compilar → Run workflow. Compila las dos versiones y las prueba en
 
 El WiFi arranca apagado y `root` no tiene clave hasta que se configuran.
 
+## Rescate
+
+Si algo sale mal, seguir el [plan de rescate](RESCATE.md). Hacer sus copias **antes de instalar**.
+
 ## Licencia
 
 OpenWrt: [GPL-2.0](https://github.com/openwrt/openwrt/blob/main/COPYING).
