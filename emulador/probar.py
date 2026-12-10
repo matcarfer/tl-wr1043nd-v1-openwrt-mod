@@ -53,7 +53,7 @@ try:
     ok('Arranca con 32 MB', True, sh('uname -r')[1])
     ok('IP por DHCP', espera('ifstatus lan | grep -q 10.0.2.15'))
     ok('IP de rescate', espera('ifstatus rescate | grep -q 192.168.77.1'))
-    ok('WiFi apagado de fabrica', sh('uci show wireless | grep -q "radio0.disabled=.1"; ')[0] == 0)
+    ok('WiFi apagado de fabrica', sh('uci show wireless | grep -q "radio0.disabled=.1"')[0] == 0)
     # Las placas simuladas son de doble banda; el router real es solo 2,4 GHz
     sh('uci set wireless.radio0.band=2g; uci set wireless.radio1.band=2g; uci commit wireless')
     mem('Recien arrancado')
