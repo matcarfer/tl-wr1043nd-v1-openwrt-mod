@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ["25.12.6", "24.10.8"]
+        version: ["25.12.6"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

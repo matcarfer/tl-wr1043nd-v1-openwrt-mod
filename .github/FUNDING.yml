@@ -1,0 +1,8 @@
+# Botón "Sponsor" del repositorio · Repository "Sponsor" button
+# Orden fijo · Fixed order: Cafecito, Mercado Pago, Ko-fi, Patreon, GitHub Sponsors
+github: matcarfer
+ko_fi: matcarfer
+custom:
+  - "https://cafecito.app/matcarfer"
+  - "https://link.mercadopago.com.ar/matcarfer"
+  - "https://www.patreon.com/matcarfer"

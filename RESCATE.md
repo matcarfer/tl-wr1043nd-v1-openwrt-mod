@@ -15,7 +15,13 @@ Ya están verificados contra el SHA-256 oficial ([SHA256SUMS.txt](rescate/SHA256
 
 Cambiar `192.168.1.1` por la IP del router si es otra. Los comandos son para PowerShell.
 
-1. **Mirar la etiqueta de abajo** y anotar la versión. Si es `Ver. 1.8` o posterior, debería tener rescate por red (paso 3 de abajo). Si es anterior, el último recurso es el cable serie: conviene tenerlo a mano.
+1. **Ver si tiene rescate por red** (paso 3 de abajo). En el router:
+
+   ```sh
+   strings /dev/mtd0ro | grep tp_recovery
+   ```
+
+   Si muestra `wr1043nv1_tp_recovery.bin`, lo tiene. Si no muestra nada, el último recurso es el cable serie: conviene tenerlo a mano. Si dice `not found`, mirar la etiqueta: lo trae desde la `Ver. 1.8`.
 2. **Generar las copias en el router:**
 
    ```powershell
@@ -23,7 +29,7 @@ Cambiar `192.168.1.1` por la IP del router si es otra. Los comandos son para Pow
    ```
 
    Tiene que mostrar `u-boot.bin` de 131072 bytes y `art.bin` de 65536.
-3. **Bajarlas a la PC** y guardarlas en un lugar seguro. `art.bin` es única de este equipo, y `config.tar.gz` tiene la clave del WiFi:
+3. **Bajarlas a la PC** y guardarlas en un lugar seguro. `art.bin` es única de cada equipo, y `config.tar.gz` tiene la clave del WiFi. **No publicarlas ni compartirlas:**
 
    ```powershell
    scp -O root@192.168.1.1:/tmp/u-boot.bin root@192.168.1.1:/tmp/art.bin root@192.168.1.1:/tmp/config.tar.gz .
@@ -67,7 +73,7 @@ Este modo es también el más seguro para volver atrás aunque todo funcione, po
 
 ### 3. No arranca: rescate por red (TFTP)
 
-Según la wiki de OpenWrt, desde la versión **1.8**.
+Solo si el `u-boot` lo permite (ver "Antes de instalar"). Está documentado, pero no se probó.
 
 1. Renombrar el `22.03.7-factory.bin` a **`wr1043nv1_tp_recovery.bin`**.
 2. PC por cable a un puerto **LAN**, con IP `192.168.0.66` y máscara `255.255.255.0`.

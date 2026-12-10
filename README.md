@@ -1,35 +1,46 @@
-# TL-WR1043ND v1: access point y switch
+<h1 align="center">TL-WR1043ND v1: access point y switch</h1>
 
-OpenWrt 25.12.6 (y 24.10.8 como respaldo) reducido al mínimo para el **TP-Link TL-WR1043ND v1** (8 MB de flash, 32 MB de RAM).
+<h2 align="center"><a href="https://github.com/matcarfer/wr1043nd-v1-ap/releases/download/v25.12.6/wr1043nd-v1-ap-25.12.6-sysupgrade.bin">⬇ Descargar firmware 25.12.6</a></h2>
 
-**Trae:** WiFi 2,4 GHz (WPA2), switch gigabit de 5 puertos (WAN incluido) y SSH.
+<p align="center">
+  <b>Español</b> · <a href="README.en.md">English</a><br><br>
+  <a href="https://cafecito.app/matcarfer">☕ Cafecito</a> · <a href="https://link.mercadopago.com.ar/matcarfer">💙 Mercado Pago</a> · <a href="https://ko-fi.com/matcarfer">☕ Ko-fi</a> · <a href="https://www.patreon.com/matcarfer">❤ Patreon</a> · <a href="https://github.com/sponsors/matcarfer">💖 GitHub Sponsors</a><br><br>
+OpenWrt 25.12.6 reducido al mínimo: convierte un TP-Link TL-WR1043ND v1 en un punto de acceso WiFi portátil. Código abierto.<br>
+<b>Solo para el TL-WR1043ND v1</b> (8 MB de flash, 32 MB de RAM). Probado en un equipo real.
+</p>
 
-**No trae:** panel web, firewall, NAT, servidor DHCP/DNS, PPPoE, USB ni gestor de paquetes.
+**Cómo se usa:** enchufá cualquiera de sus 5 puertos al router del lugar. Toma la IP solo y reparte WiFi.
 
-**Estado y próximos pasos:** [PENDIENTE.md](PENDIENTE.md). Firmwares ya compilados: [firmware/](firmware/).
+| Trae | No trae |
+|---|---|
+| WiFi 2,4 GHz con WPA2, 20 o 40 MHz | Panel web |
+| Switch gigabit de 5 puertos | Firewall, NAT, servidor DHCP |
+| Acceso por SSH | USB ni instalador de paquetes |
 
-## Compilar
+> **No lo conectes directo al módem ni a internet:** no tiene firewall. Va siempre detrás de otro router.
 
-Actions → Compilar → Run workflow. Compila las dos versiones y las prueba en un emulador (QEMU, MIPS 24Kc, 32 MB). Los archivos quedan adjuntos a esa ejecución.
+## Instalar
 
-## Instalar (desde OpenWrt)
+Hace falta que el equipo ya tenga OpenWrt. Son unos 10 minutos.
 
-1. Copiar el `sysupgrade.bin` al router y verificar su SHA-256.
-2. Instalarlo sin conservar la configuración: `sysupgrade -n /tmp/fw.bin`
-3. Conectar cualquier puerto al router principal. El equipo toma la IP por DHCP (nombre `WR1043ND`).
-4. Entrar por SSH como `root` y configurar:
-   - `passwd`: clave del equipo
-   - `wifi-ap`: nombre, clave, canal y ancho (20 o 40 MHz) del WiFi
-   - `ip-ap`: IP fija (opcional)
+1. Hacé las copias de [RESCATE.md](RESCATE.md), por si algo sale mal.
+2. Copiá el firmware al router y verificá su SHA-256 ([paso a paso](docs/GUIA.md#instalar-el-firmware)).
+3. Instalalo: `sysupgrade -n /tmp/fw.bin`. **No cortes la luz.** Esto borra la configuración anterior.
+4. Entrá por SSH y corré `passwd` y después `wifi-ap`.
 
-**IP de rescate:** `192.168.77.1` (poner la PC en `192.168.77.2`, máscara `255.255.255.0`).
+> El WiFi arranca apagado y `root` **sin clave**. Ponela apenas entres.
 
-El WiFi arranca apagado y `root` no tiene clave hasta que se configuran.
+## Documentación
 
-## Rescate
-
-Si algo sale mal, seguir el [plan de rescate](RESCATE.md). Hacer sus copias **antes de instalar**.
+| Documento | Para qué |
+|---|---|
+| **[Guía de uso](docs/GUIA.md)** | Entrar, cambiar WiFi, clave, canal, ancho, IP, y resolver problemas |
+| [Antes y después](docs/ANTES-Y-DESPUES.md) | Qué cambió respecto del OpenWrt oficial |
+| [Pruebas](docs/PRUEBAS.md) | Qué se probó, con resultados |
+| [Rescate](RESCATE.md) | Si el router no arranca o no aparece |
+| [Documento técnico](docs/TECNICO.md) | Cómo está hecho y cómo compilarlo |
+| [Pendientes](PENDIENTE.md) | Lo que falta |
 
 ## Licencia
 
-OpenWrt: [GPL-2.0](https://github.com/openwrt/openwrt/blob/main/COPYING).
+[GPL-2.0](LICENSE), igual que OpenWrt. Hecho por Matías Ferrero ([matcarfer](https://github.com/matcarfer)). Sin relación con TP-Link ni con el proyecto OpenWrt, y sin garantía.
