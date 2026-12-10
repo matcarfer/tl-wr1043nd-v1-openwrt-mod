@@ -9,6 +9,10 @@ OpenWrt 25.12.6 reducido al mínimo: convierte un TP-Link TL-WR1043ND v1 en un p
 <b>Solo para el TL-WR1043ND v1</b> (8 MB de flash, 32 MB de RAM). Probado en un equipo real.
 </p>
 
+<p align="center">
+  <img src="docs/router.jpg" width="70%" alt="TP-Link TL-WR1043ND v1">
+</p>
+
 **Cómo se usa:** enchufá cualquiera de sus 5 puertos al router del lugar. Toma la IP solo y reparte WiFi.
 
 | Trae | No trae |
