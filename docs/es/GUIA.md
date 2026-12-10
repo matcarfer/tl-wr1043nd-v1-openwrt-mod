@@ -77,7 +77,7 @@ wifi reload
 | 20 MHz | `uci set wireless.radio0.htmode='HT20'` |
 | 40 MHz | `uci set wireless.radio0.htmode='HT40'` |
 | 40 MHz aunque haya vecinos | `uci set wireless.radio0.noscan='1'` |
-| Potencia en dBm (máximo 20) | `uci set wireless.radio0.txpower='18'` |
+| [Potencia](POTENCIA.md) en dBm (hasta 24; hasta 20 en la 25.12.6) | `uci set wireless.radio0.txpower='20'` |
 | Apagar el WiFi | `uci set wireless.radio0.disabled='1'` |
 | Prender el WiFi | `uci set wireless.radio0.disabled='0'` |
 | Ocultar el nombre | `uci set wireless.default_radio0.hidden='1'` |
@@ -148,6 +148,7 @@ reboot
 | Usuario | `root`, sin clave |
 | IP | automática, más `192.168.77.1` de rescate |
 | WiFi | apagado, país AR |
+| Potencia | 20 dBm |
 | Nombre | `WR1043ND` |
 | Hora | Argentina, por internet |
 
@@ -166,13 +167,21 @@ reboot
 3. Apagá el Bluetooth del celular, que usa la misma banda.
 4. Cambiá de canal o pasá a 20 MHz.
 
+**Se desconecta un Chromecast.** Cambiá de a una cosa, con `uci commit wireless` y `wifi reload` después de cada una, y probá un día:
+
+1. Que el router no lo eche (ya viene así desde la 25.12.6-2): `uci set wireless.default_radio0.disassoc_low_ack='0'`
+2. Pasar a 20 MHz: `uci set wireless.radio0.htmode='HT20'`
+3. Apagar el ahorro de energía U-APSD: `uci set wireless.default_radio0.uapsd='0'`
+
+Para ver qué pasó en el momento del corte: `logread | grep hostapd`. El celular y el Chromecast tienen que estar en la misma red.
+
 **Se reinicia solo.** Corré `uptime` (dice hace cuánto está prendido) y `logread`. Lo primero a revisar es la fuente.
 
-**No arranca o no aparece.** Seguí el [plan de rescate](../RESCATE.md).
+**No arranca o no aparece.** Seguí el [plan de rescate](RESCATE.md).
 
 ## Instalar el firmware
 
-El equipo ya tiene que tener OpenWrt. **Antes, hacé las copias de [RESCATE.md](../RESCATE.md).** Desde la carpeta de la descarga:
+El equipo ya tiene que tener OpenWrt. **Antes, hacé las copias de [RESCATE.md](RESCATE.md).** Desde la carpeta de la descarga:
 
 1. Copialo al router:
 

@@ -1,50 +1,54 @@
-<h1 align="center">TL-WR1043ND v1: access point y switch</h1>
+<h1 align="center">TL-WR1043ND v1: access point and switch</h1>
 
-<h2 align="center"><a href="https://github.com/matcarfer/wr1043nd-v1-ap/releases/download/v25.12.6/wr1043nd-v1-ap-25.12.6-sysupgrade.bin">⬇ Descargar firmware 25.12.6</a></h2>
+<h2 align="center"><a href="https://github.com/matcarfer/wr1043nd-v1-ap/releases/download/v25.12.6/wr1043nd-v1-ap-25.12.6-sysupgrade.bin">⬇ Download firmware 25.12.6</a></h2>
 
 <p align="center">
-  <b>Español</b> · <a href="README.en.md">English</a><br><br>
+  <b>English</b> · <a href="README.es.md">Español</a><br><br>
   <a href="https://cafecito.app/matcarfer">☕ Cafecito</a> · <a href="https://link.mercadopago.com.ar/matcarfer">💙 Mercado Pago</a> · <a href="https://ko-fi.com/matcarfer">☕ Ko-fi</a> · <a href="https://www.patreon.com/matcarfer">❤ Patreon</a> · <a href="https://github.com/sponsors/matcarfer">💖 GitHub Sponsors</a><br><br>
-OpenWrt 25.12.6 reducido al mínimo: convierte un TP-Link TL-WR1043ND v1 en un punto de acceso WiFi portátil. Código abierto.<br>
-<b>Solo para el TL-WR1043ND v1</b> (8 MB de flash, 32 MB de RAM). Probado en un equipo real.
+OpenWrt 25.12.6 stripped to the minimum: turns a TP-Link TL-WR1043ND v1 into a portable WiFi access point. Open source.<br>
+<b>TL-WR1043ND v1 only</b> (8 MB flash, 32 MB RAM). Tested on real hardware.
 </p>
 
 <p align="center">
   <img src="docs/router.jpg" width="70%" alt="TP-Link TL-WR1043ND v1">
 </p>
 
-**Cómo se usa:** enchufá cualquiera de sus 5 puertos al router del lugar. Toma la IP solo y reparte WiFi.
+**How to use it:** plug any of its 5 ports into the local router. It gets its IP by DHCP and provides WiFi.
 
-| Trae | No trae |
+| Included | Not included |
 |---|---|
-| WiFi 2,4 GHz con WPA2, 20 o 40 MHz | Panel web |
-| Switch gigabit de 5 puertos | Firewall, NAT, servidor DHCP |
-| Acceso por SSH | USB ni instalador de paquetes |
+| 2.4 GHz WiFi with WPA2, 20 or 40 MHz | Web interface |
+| 5-port gigabit switch | Firewall, NAT, DHCP server |
+| SSH access | USB or package manager |
 
-> **No lo conectes directo al módem ni a internet:** no tiene firewall. Va siempre detrás de otro router.
+> **Do not connect it directly to a modem or the internet:** it has no firewall. Always place it behind another router.
 
-## Instalar
+## Install
 
-Hace falta que el equipo ya tenga OpenWrt. Son unos 10 minutos.
+The router must already run OpenWrt. Takes about 10 minutes.
 
-1. Hacé las copias de [RESCATE.md](RESCATE.md), por si algo sale mal.
-2. Copiá el firmware al router y verificá su SHA-256 ([paso a paso](docs/GUIA.md#instalar-el-firmware)).
-3. Instalalo: `sysupgrade -n /tmp/fw.bin`. **No cortes la luz.** Esto borra la configuración anterior.
-4. Entrá por SSH y corré `passwd` y después `wifi-ap`.
+1. Back up the `u-boot` and `art` partitions first ([rescue plan](docs/RESCUE.md)).
+2. Copy the firmware and check its SHA-256: `scp -O wr1043nd-v1-ap-25.12.6-sysupgrade.bin root@ROUTER_IP:/tmp/fw.bin`
+3. Install it: `sysupgrade -n /tmp/fw.bin`. **Do not cut the power.** This erases the previous configuration.
+4. Log in over SSH (`ssh root@NEW_IP`), then run `passwd` and `wifi-ap`.
 
-> El WiFi arranca apagado y `root` **sin clave**. Ponela apenas entres.
+> WiFi starts disabled and `root` has **no password**. Set one as soon as you log in.
 
-## Documentación
+**Rescue IP:** `192.168.77.1` (set your PC to `192.168.77.2`, mask `255.255.255.0`).
 
-| Documento | Para qué |
+## Documentation
+
+| Document | What for |
 |---|---|
-| **[Guía de uso](docs/GUIA.md)** | Entrar, cambiar WiFi, clave, canal, ancho, IP, y resolver problemas |
-| [Antes y después](docs/ANTES-Y-DESPUES.md) | Qué cambió respecto del OpenWrt oficial |
-| [Pruebas](docs/PRUEBAS.md) | Qué se probó, con resultados |
-| [Rescate](RESCATE.md) | Si el router no arranca o no aparece |
-| [Documento técnico](docs/TECNICO.md) | Cómo está hecho y cómo compilarlo |
-| [Pendientes](PENDIENTE.md) | Lo que falta |
+| **[User guide](docs/GUIDE.md)** | Log in, change WiFi name, password, channel, width and IP, troubleshooting |
+| [Transmit power](docs/POWER.md) | Current power, the limit, and whether raising it helps |
+| [Before and after](docs/BEFORE-AND-AFTER.md) | What changed from official OpenWrt |
+| [Tests](docs/TESTS.md) | What was tested, with results |
+| [Rescue plan](docs/RESCUE.md) | If the router does not boot or cannot be found |
+| [Technical notes](docs/TECHNICAL.md) | How it is made and how to build it |
+| [Changelog](docs/CHANGELOG.md) | What each version brings |
+| [To do](docs/TODO.md) | What is left |
 
-## Licencia
+## License
 
-[GPL-2.0](LICENSE), igual que OpenWrt. Hecho por Matías Ferrero ([matcarfer](https://github.com/matcarfer)). Sin relación con TP-Link ni con el proyecto OpenWrt, y sin garantía.
+[GPL-2.0](LICENSE), same as OpenWrt. By Matías Ferrero ([matcarfer](https://github.com/matcarfer)). Not affiliated with TP-Link or the OpenWrt project. No warranty.

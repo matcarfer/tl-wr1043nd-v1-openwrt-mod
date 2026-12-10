@@ -37,4 +37,4 @@ La medición de antes es una sola, a los 14 minutos de prendido. La RAM de despu
 
 ## Volver atrás
 
-Con el OpenWrt oficial 22.03.7 guardado en [rescate/](../rescate/), siguiendo [RESCATE.md](../RESCATE.md).
+Con el OpenWrt oficial 22.03.7 guardado en [rescate/](../../rescue/), siguiendo [RESCATE.md](RESCATE.md).

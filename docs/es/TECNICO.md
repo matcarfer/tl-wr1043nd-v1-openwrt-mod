@@ -19,7 +19,7 @@
 | WiFi | mac80211/ath9k 6.18.55, `wpad-basic-mbedtls` |
 | SSH | Dropbear 2025.89 |
 
-Lista completa: [paquetes](../firmware/25.12.6-ap-paquetes.txt) y [configuración de compilación](../firmware/25.12.6-ap-config.txt).
+Lista completa: [paquetes](../../firmware/25.12.6-ap-packages.txt) y [configuración de compilación](../../firmware/25.12.6-ap-config.txt).
 
 ## Particiones
 
@@ -44,12 +44,13 @@ Lista completa: [paquetes](../firmware/25.12.6-ap-paquetes.txt) y [configuració
 
 | Archivo | Qué hace |
 |---|---|
-| [`config.seed`](../config.seed) | Qué paquetes entran y cuáles no |
-| [`files/etc/config/network`](../files/etc/config/network) | Red y switch |
-| [`files/etc/uci-defaults/90-ap`](../files/etc/uci-defaults/90-ap) | Primer arranque: nombre, zona horaria, país |
-| [`files/usr/bin/wifi-ap`](../files/usr/bin/wifi-ap) | Asistente de WiFi |
-| [`files/usr/bin/ip-ap`](../files/usr/bin/ip-ap) | Asistente de IP |
-| [`emulador/`](../emulador/) | Configuración y prueba en QEMU |
+| [`config.seed`](../../config.seed) | Qué paquetes entran y cuáles no |
+| [`files/etc/config/network`](../../files/etc/config/network) | Red y switch |
+| [`files/etc/uci-defaults/90-ap`](../../files/etc/uci-defaults/90-ap) | Primer arranque: nombre, zona horaria, país |
+| [`parches/wireless-regdb/`](../../parches/wireless-regdb/) | Tope de potencia de Argentina: 24 dBm |
+| [`files/usr/bin/wifi-ap`](../../files/usr/bin/wifi-ap) | Asistente de WiFi |
+| [`files/usr/bin/ip-ap`](../../files/usr/bin/ip-ap) | Asistente de IP |
+| [`emulador/`](../../emulador/) | Configuración y prueba en QEMU |
 
 ## Compilar
 
@@ -59,7 +60,7 @@ Actions → **Compilar** → Run workflow (tardó 1 h 47 min cuando compilaba do
 2. Copia `files/`, aplica `config.seed` y agrega `low_mem small_flash`, los ajustes de OpenWrt para equipos con poca memoria.
 3. Corta si un paquete pedido no entró, o si entró uno excluido.
 4. Compila dos imágenes: la del router y una equivalente para QEMU (placa Malta).
-5. Corre [`probar.py`](../emulador/probar.py) en el emulador.
+5. Corre [`probar.py`](../../emulador/probar.py) en el emulador.
 
 **Probar** repite solo el paso 5 sobre una compilación hecha. Los archivos quedan adjuntos a la ejecución.
 
@@ -72,4 +73,4 @@ El `sysupgrade.bin` es para instalar desde OpenWrt; el `factory.bin`, solo para 
 
 ## Código fuente
 
-Los programas incluidos son de OpenWrt y sus proyectos, sin modificaciones. Se obtienen con la etiqueta [`v25.12.6`](https://github.com/openwrt/openwrt/tree/v25.12.6); sus fuentes están en [sources.openwrt.org](https://sources.openwrt.org/). Con este repo se reconstruye la imagen. Las de `rescate/` son las oficiales de [OpenWrt 22.03.7](https://downloads.openwrt.org/releases/22.03.7/targets/ath79/generic/).
+Los programas incluidos son de OpenWrt y sus proyectos, sin modificaciones. Se obtienen con la etiqueta [`v25.12.6`](https://github.com/openwrt/openwrt/tree/v25.12.6); sus fuentes están en [sources.openwrt.org](https://sources.openwrt.org/). Con este repo se reconstruye la imagen. Las de `rescue/` son las oficiales de [OpenWrt 22.03.7](https://downloads.openwrt.org/releases/22.03.7/targets/ath79/generic/).

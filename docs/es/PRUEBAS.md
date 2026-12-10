@@ -12,7 +12,7 @@ Hechas el 10/12/2026 sobre el firmware 25.12.6.
 
 ## Emulador
 
-Antes de tocar el equipo se probó en QEMU (MIPS 24Kc, 32 MB): arranque, DHCP, IP de rescate, SSH, WiFi a 20 y 40 MHz, IP fija y memoria. [Resultado completo](../pruebas/25.12.6.md). No prueba la radio ni el switch reales.
+Antes de tocar el equipo se probó en QEMU (MIPS 24Kc, 32 MB): arranque, DHCP, IP de rescate, SSH, WiFi a 20 y 40 MHz, IP fija y memoria. [Resultado completo](EMULADOR.md). No prueba la radio ni el switch reales.
 
 ## Instalación
 

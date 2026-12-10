@@ -1,13 +1,13 @@
 # Plan de rescate
 
-Para volver al **OpenWrt oficial 22.03.7**, la última versión oficial para el TL-WR1043ND v1. Los archivos están en [rescate/](rescate/):
+Para volver al **OpenWrt oficial 22.03.7**, la última versión oficial para el TL-WR1043ND v1. Los archivos están en [rescue/](../../rescue/):
 
 | Archivo | Cuándo se usa |
 |---|---|
 | `22.03.7-sysupgrade.bin` | El router todavía responde por SSH |
 | `22.03.7-factory.bin` | El router no arranca (TFTP o cable serie) |
 
-Ya están verificados contra el SHA-256 oficial ([SHA256SUMS.txt](rescate/SHA256SUMS.txt)).
+Ya están verificados contra el SHA-256 oficial ([SHA256SUMS.txt](../../rescue/SHA256SUMS.txt)).
 
 **Nunca borrar ni escribir las particiones `u-boot` y `art`.** Si se pierde `u-boot`, no hay rescate por red. Si se pierde `art`, se pierde el WiFi.
 
@@ -56,7 +56,7 @@ Desde ahí se corrige la configuración, o se borra toda con `firstboot -y && re
 2. Enchufar el router y, cuando **SYS** empiece a parpadear, apretar **QSS** varias veces hasta que parpadee más rápido.
 3. Entrar con `ssh root@192.168.1.1`. Después, una de dos:
    - **Borrar la configuración:** `mount_root && firstboot -y && reboot -f`
-   - **Volver a la 22.03.7:** desde otra ventana, en la carpeta `rescate`:
+   - **Volver a la 22.03.7:** desde otra ventana, en la carpeta `rescue`:
 
      ```powershell
      scp -O 22.03.7-sysupgrade.bin root@192.168.1.1:/tmp/fw.bin
