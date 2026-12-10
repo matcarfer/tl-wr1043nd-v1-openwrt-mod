@@ -12,7 +12,7 @@
 
 In preparation, on the `firmware-2` branch ([what changes](CHANGELOG.md)). Left to do:
 
-1. Pass the emulator tests.
+1. Pass the emulator tests. [Build in progress](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/actions/runs/48557047634), started on 2026-12-10.
 2. Install it on the device and see whether the driver delivers 24 dBm.
 3. Test a Chromecast for at least a day.
 

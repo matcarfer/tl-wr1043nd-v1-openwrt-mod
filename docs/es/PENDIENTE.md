@@ -12,7 +12,7 @@
 
 En preparación, en la rama `firmware-2` ([qué cambia](CAMBIOS.md)). Falta:
 
-1. Que pase el emulador.
+1. Que pase el emulador. [Compilación en curso](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/actions/runs/48557047634), iniciada el 10/12/2026.
 2. Instalarla en el equipo y ver si el driver entrega 24 dBm.
 3. Probar un Chromecast al menos un día.
 
