@@ -55,7 +55,7 @@ try:
     ok('IP de rescate', espera('ifstatus rescate | grep -q 192.168.77.1'))
     ok('WiFi apagado de fabrica', sh('uci show wireless | grep -q "radio0.disabled=.1"')[0] == 0)
     # Las placas simuladas son de doble banda; el router real es solo 2,4 GHz
-    sh('uci set wireless.radio0.band=2g; uci set wireless.radio1.band=2g; uci commit wireless')
+    sh('uci set wireless.radio0.band=2g; uci set wireless.radio1.band=2g; uci set wireless.radio1.country=AR; uci commit wireless')
     mem('Recien arrancado')
     r = subprocess.run(SSH + ['echo hola'], capture_output=True, text=True, timeout=90)
     ok('SSH', 'hola' in r.stdout, r.stderr.strip()[-80:] if 'hola' not in r.stdout else '')
