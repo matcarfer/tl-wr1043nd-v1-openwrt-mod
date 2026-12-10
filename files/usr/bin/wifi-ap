@@ -9,8 +9,8 @@ printf 'Clave (8 a 63 caracteres): '; IFS= read -r key
 [ ${#key} -ge 8 ] && [ ${#key} -le 63 ] || { echo "La clave debe tener entre 8 y 63 caracteres."; exit 1; }
 printf 'Canal [1, 6 u 11; Enter = 6]: '; read -r ch
 case "${ch:=6}" in 1|6|11) ;; *) echo "Canal no valido."; exit 1 ;; esac
-printf 'Ancho de canal en MHz [40 o 20; Enter = 40]: '; read -r bw
-case "${bw:=40}" in
+printf 'Ancho de canal en MHz [20 o 40; Enter = 20]: '; read -r bw
+case "${bw:=20}" in
 	20) ht=HT20 ;;
 	40) [ "$ch" = 11 ] && ht=HT40- || ht=HT40+ ;;
 	*) echo "Ancho no valido."; exit 1 ;;

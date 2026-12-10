@@ -1,6 +1,6 @@
 # TL-WR1043ND v1: access point y switch
 
-OpenWrt 25.12.6 reducido al mínimo para el **TP-Link TL-WR1043ND v1** (8 MB de flash, 32 MB de RAM).
+OpenWrt 25.12.6 (y 24.10.8 como respaldo) reducido al mínimo para el **TP-Link TL-WR1043ND v1** (8 MB de flash, 32 MB de RAM).
 
 **Trae:** WiFi 2,4 GHz (WPA2), switch gigabit de 5 puertos (WAN incluido) y SSH.
 
@@ -8,7 +8,7 @@ OpenWrt 25.12.6 reducido al mínimo para el **TP-Link TL-WR1043ND v1** (8 MB de 
 
 ## Compilar
 
-Actions → Compilar → Run workflow. El resultado queda como archivo adjunto de esa ejecución.
+Actions → Compilar → Run workflow. Compila las dos versiones y las prueba en un emulador (QEMU, MIPS 24Kc, 32 MB). Los archivos quedan adjuntos a esa ejecución.
 
 ## Instalar (desde OpenWrt)
 
@@ -17,7 +17,7 @@ Actions → Compilar → Run workflow. El resultado queda como archivo adjunto d
 3. Conectar cualquier puerto al router principal. El equipo toma la IP por DHCP (nombre `WR1043ND`).
 4. Entrar por SSH como `root` y configurar:
    - `passwd`: clave del equipo
-   - `wifi-ap`: nombre, clave, canal y ancho (40 o 20 MHz) del WiFi
+   - `wifi-ap`: nombre, clave, canal y ancho (20 o 40 MHz) del WiFi
    - `ip-ap`: IP fija (opcional)
 
 **IP de rescate:** `192.168.77.1` (poner la PC en `192.168.77.2`, máscara `255.255.255.0`).

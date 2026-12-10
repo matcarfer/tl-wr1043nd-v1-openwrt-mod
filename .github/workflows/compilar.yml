@@ -3,12 +3,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-env:
-  OPENWRT: v25.12.6
 jobs:
   compilar:
+    name: ${{ matrix.destino }} ${{ matrix.version }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["25.12.6", "24.10.8"]
+        destino: [router, emulador]
     steps:
       - uses: actions/checkout@v4
       - name: Dependencias y espacio
@@ -16,43 +20,89 @@ jobs:
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
           sudo apt-get update
           sudo apt-get install -y build-essential clang flex bison g++ gawk gettext git libncurses-dev libssl-dev python3-setuptools rsync swig unzip zlib1g-dev file wget zstd
-          df -h /
       - name: OpenWrt
-        run: git clone --depth 1 -b "$OPENWRT" https://github.com/openwrt/openwrt.git ow
+        run: git clone --depth 1 -b "v${{ matrix.version }}" https://github.com/openwrt/openwrt.git ow
       - name: Configurar
         run: |
+          cp -r files ow/files
+          if [ "${{ matrix.destino }}" = router ]; then
+            cp config.seed seed
+            t=ow/target/linux/ath79/generic/target.mk
+          else
+            # Mismos paquetes, sobre la placa Malta de QEMU
+            grep -vE 'CONFIG_TARGET_|rtl8366rb|ath9k=|gpio-button' config.seed > seed
+            cat emulador/config.seed >> seed
+            t=ow/target/linux/malta/be/target.mk
+            sed -i "s/eth0\.1/eth0/" ow/files/etc/config/network
+          fi
           # Mismos ajustes que OpenWrt usa en equipos con poca memoria
           echo 'FEATURES += low_mem small_flash' > /tmp/f
-          sed -i '/^BOARDNAME/r /tmp/f' ow/target/linux/ath79/generic/target.mk
-          cp -r files ow/files
-          chmod 755 ow/files/usr/bin/wifi-ap ow/files/usr/bin/ip-ap
+          sed -i '/^BOARDNAME/r /tmp/f' "$t"
+          grep -q low_mem "$t"
+          chmod 755 ow/files/usr/bin/*
           chmod 644 ow/files/etc/uci-defaults/90-ap
-          cp config.seed ow/.config
+          cp seed ow/.config
           cd ow
           make defconfig
           ./scripts/diffconfig.sh
           ok=1
           while read -r l; do
             case "$l" in
-              CONFIG_*=y) grep -qxF "$l" .config || { echo "FALTA: $l"; ok=0; } ;;
+              CONFIG_*=*) grep -qxF "$l" .config || { echo "FALTA: $l"; ok=0; } ;;
               '# CONFIG_'*) k=$(echo "$l" | cut -d' ' -f2); ! grep -q "^$k=y" .config || { echo "SOBRA: $k"; ok=0; } ;;
             esac
-          done < ../config.seed
+          done < ../seed
           [ $ok = 1 ]
       - name: Descargar fuentes
         run: cd ow && (make download -j8 || make download -j1 V=s)
       - name: Compilar
-        run: cd ow && (make -j"$(nproc)" || make -j1 V=s 2>&1 | tail -n 400 && ls bin/targets/ath79/generic/*sysupgrade.bin)
+        shell: bash
+        run: |
+          cd ow
+          make -j"$(nproc)" || { make -j1 V=s 2>&1 | tail -n 400; exit "${PIPESTATUS[0]}"; }
       - name: Reunir resultado
         run: |
           mkdir out
-          cd ow/bin/targets/ath79/generic
-          cp *wr1043nd-v1*.bin *.manifest config.buildinfo sha256sums "$GITHUB_WORKSPACE/out/"
-          ls -l; cat *.manifest
+          cd ow/bin/targets/*/*
+          ls -l
+          cat *.manifest
+          cp *.manifest config.buildinfo sha256sums "$GITHUB_WORKSPACE/out/"
+          if [ "${{ matrix.destino }}" = router ]; then
+            cp *wr1043nd-v1*.bin "$GITHUB_WORKSPACE/out/"
+          else
+            cp *vmlinux.elf *ext4*.img* "$GITHUB_WORKSPACE/out/"
+          fi
           cd "$GITHUB_WORKSPACE/ow"
-          echo "--- kernel"; ls -l build_dir/target-*/linux-*/vmlinux* || true
-          find build_dir -name vmlinux -path '*linux-ath79_generic/vmlinux' -exec size {} \; || true
+          find build_dir -name vmlinux.elf -path '*/linux-*' -exec size {} + | tee ../out/kernel-size.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: wr1043nd-v1-ap
+          name: ${{ matrix.destino }}-${{ matrix.version }}
           path: out
+  probar:
+    name: probar ${{ matrix.version }}
+    needs: compilar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["25.12.6", "24.10.8"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: emulador-${{ matrix.version }}
+          path: emu
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-mips python3-pexpect
+      - name: Probar en QEMU
+        run: |
+          gunzip -f emu/*.img.gz 2>/dev/null || true
+          python3 emulador/probar.py emu/*vmlinux.elf emu/*ext4*.img ${{ matrix.version }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prueba-${{ matrix.version }}
+          path: |
+            resultado.md
+            consola.log
