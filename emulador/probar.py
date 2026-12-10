@@ -56,6 +56,9 @@ try:
     ok('WiFi apagado de fabrica', sh('uci show wireless | grep -q "radio0.disabled=.1"')[0] == 0)
     # Las placas simuladas son de doble banda; el router real es solo 2,4 GHz
     sh('uci set wireless.radio0.band=2g; uci set wireless.radio1.band=2g; uci set wireless.radio1.country=AR; uci commit wireless')
+    ok('Potencia: 20 dBm por defecto', sh('test "$(uci get wireless.radio0.txpower)" = 20')[0] == 0)
+    ok('No echa equipos (disassoc_low_ack)', sh('test "$(uci get wireless.default_radio0.disassoc_low_ack)" = 0')[0] == 0)
+    ok('Sin cliente SSH ni urngd, con scp', sh('! command -v ssh && ! command -v urngd && command -v scp')[0] == 0)
     mem('Recien arrancado')
     r = subprocess.run(SSH + ['echo hola'], capture_output=True, text=True, timeout=90)
     ok('SSH', 'hola' in r.stdout, r.stderr.strip()[-80:] if 'hola' not in r.stdout else '')
@@ -72,6 +75,7 @@ try:
     ok('Un cliente se conecta (WPA2, 20 MHz)', cliente())
     if not res[-1][1]:
         print(sh('logread | tail -n 60; uci show wireless; ubus list; ip link', 60)[1])
+    ok('Potencia: tope de 24 dBm en Argentina', espera("iw reg get | grep -A1 'country AR' | grep -q '2402 - 2482 @ 40), (N/A, 24)'", 20), sh('iw reg get | head -4')[1].replace('\n', ' '))
     mem('WiFi prendido')
     sh("printf 'Prueba AP\\nclave12345\\n11\\n40\\n' | wifi-ap; uci set wireless.radio1.channel=11; uci commit wireless; wifi reload")
     ok('wifi-ap: cambia a 40 MHz', sh('test "$(uci get wireless.radio0.htmode)" = HT40-')[0] == 0)
@@ -106,8 +110,6 @@ try:
     sh('rm /usr/sbin/wpa_supplicant; /etc/init.d/wpad restart; sleep 8; wifi; sleep 15')
     mem('Sin cliente de WiFi')
     ok('El WiFi sigue andando sin el cliente', espera("ubus list | grep -q '^hostapd\\.phy'", 40))
-    sh('/etc/init.d/urngd stop; sleep 3')
-    mem('Sin cliente de WiFi ni urngd')
     print(sh('ps w; lsmod', 60)[1])
 except Exception as e:
     ok('Prueba completa', False, f'{type(e).__name__}')

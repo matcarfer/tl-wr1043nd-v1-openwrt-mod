@@ -1,28 +1,25 @@
 # To do
 
-**As of 2026-12-10:** 25.12.6 is installed and working on a real device. See the [tests](TESTS.md).
+**As of 2026-12-10:** 25.12.6-2 is installed and working on a real device. See the [tests](TESTS.md).
+
+## Security fix pending
+
+Kernel 6.12.112 lacks the fix for **CVE-2026-98432**, a flaw in how the kernel handles incoming TCP connections. Linux fixed it in [6.12.113](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.113). OpenWrt already has it in its development branch, but not in a stable release as of today (25.12.6 is the latest).
+
+- **Who could reach it:** someone already on the WiFi or the local network, since SSH is listening. The official 22.03.7 lacks the fix too.
+- **Until then:** do not expose it to the internet, and do not share the WiFi with strangers.
+- **Solution:** rebuild with 6.12.113 or later.
 
 ## Still to test
 
 1. Continuous use for 24 to 48 hours, watching `uptime` (no restarts by itself) and `free`.
-2. The low speed on the phone: repeat with Bluetooth off.
-3. The other four ports and the Reset button.
+2. A Chromecast for at least a day.
+3. The low speed on the phone: repeat with Bluetooth off.
+4. The other four ports and the Reset button.
 
-## Version 25.12.6-2
+## Next build
 
-In preparation, on the `firmware-2` branch ([what changes](CHANGELOG.md)). Left to do:
-
-1. Pass the emulator tests. [Build in progress](https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/actions/runs/48557047634), started on 2026-12-10.
-2. Install it on the device and see whether the driver delivers 24 dBm.
-3. Test a Chromecast for at least a day.
-
-Meanwhile, the device runs 25.12.6 with 20 dBm and `disassoc_low_ack=0`, set by hand on 2026-12-10.
-
-## Next build after that
-
-Cosmetic, so it does not hold up 25.12.6-2:
-
-1. `wifi-ap` and `ip-ap` prompts in English.
-2. Code comments, build workflows and emulator test in English.
+1. The kernel fix above.
+2. Cosmetic: `wifi-ap` and `ip-ap` prompts, code comments, build workflows and emulator test in English.
 
 **Ruled out:** unused kernel drivers, NTP, IPv6 and kernel messages. Also no web interface, NAS, USB, WPA3 or QSS button function.

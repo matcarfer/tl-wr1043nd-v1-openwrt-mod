@@ -1,6 +1,6 @@
 # Pruebas
 
-Hechas el 10/12/2026 sobre el firmware 25.12.6.
+Hechas el 10/12/2026. Las primeras secciones son de la 25.12.6; [la 25.12.6-2 está al final](#versión-25126-2).
 
 | Prueba | Resultado |
 |---|---|
@@ -19,7 +19,7 @@ Antes de tocar el equipo se probó en QEMU (MIPS 24Kc, 32 MB): arranque, DHCP, I
 1. Copia de `u-boot` y `art`, comparadas con el equipo por SHA-256.
 2. SHA-256 del firmware correcto en la RAM del router y `sysupgrade -T` sin errores.
 3. `sysupgrade -n`: a los 2 minutos y medio ya respondía en la red.
-4. En el primer arranque apareció `failed to sync jffs2 overlay`. No volvió a salir, y la configuración se conservó al reiniciar.
+4. En el primer arranque apareció `failed to sync jffs2 overlay`. [Es inofensivo](#failed-to-sync-jffs2-overlay).
 
 ## Reinicio y diagnóstico
 
@@ -68,3 +68,39 @@ En 40 MHz y canal 7, con más de 15 redes alrededor. El equipo negoció hasta 30
 - **La RAM disponible baja sola y después se recupera,** aun sin nadie conectado (entre 6,2 y 11 MB en reposo). En 18 minutos no siguió cayendo, así que no parece una fuga.
 - **Una falla de memoria aislada** (`page allocation failure`, a los 11 minutos de prendido, en el mismo minuto en que el celular midió 25 Mbps): al WiFi le faltó memoria para un paquete y siguió andando. No se repitió en los 40 minutos siguientes al reinicio.
 - **`Watchdog has previously reset the system`** al arrancar. Las dos veces el reinicio había sido a pedido, así que probablemente sea normal. Importa solo si se reinicia solo.
+
+## Versión 25.12.6-2
+
+| Prueba | Resultado |
+|---|---|
+| Emulador | Pasó las 23 ([resultado](../../tests/emulator-25.12.6-2.md)) |
+| Instalación | Bien; en la red en menos de dos minutos |
+| Configuración después de reiniciar | Se conservó |
+| Entrar sin clave, una vez puesta | Rechazado |
+| Fallas de memoria | Ninguna en los primeros 16 minutos |
+| Ping al equipo | 100 enviados, 100 recibidos |
+| Cable | 1 Gbps, sin errores ni descartes |
+| Potencia | 20 dBm; al pedir 24, el driver informó 21 |
+
+**Notebook, la misma descarga que antes:**
+
+| Red | Mbps | Promedio |
+|---|---|---|
+| Este equipo | 83, 73, 61, 67, 67, 75 | **71** |
+| Router principal (WiFi 2,4 GHz) | 77, 74, 81; 71 al final | **76** |
+
+### `failed to sync jffs2 overlay`
+
+**Es inofensivo.** Sale una vez, en el primer arranque después de instalar. No se pierde nada.
+
+1. En el primer arranque, OpenWrt prepara la memoria y mientras tanto guarda la configuración en RAM.
+2. Después [la copia a la memoria, dos veces](https://github.com/openwrt/fstools/blob/master/libfstools/overlay.c). La primera copia sale bien.
+3. La segunda intenta copiar las marcas de los archivos de instalación ya usados y borrados. Linux no deja crear esas marcas a mano: `cp` falla en ellas y OpenWrt muestra el aviso.
+
+Se reprodujo en el equipo: fallaron solo esas 12 marcas y toda la configuración quedó intacta. La causa es de OpenWrt, no de este mod, así que se dejó como está.
+
+### El equipo deja de responder al cambiar de red
+
+Al pasar la notebook del WiFi de este equipo al del router principal, no se podía llegar a este equipo por un rato: 45 segundos una vez, más de tres minutos otras. Internet siguió andando.
+
+Los contadores del switch mostraron que este equipo mandaba todas las respuestas por el cable, sin descartes: se perdían en el router principal. Lo más probable es que siguiera recordando a la notebook en su conexión anterior. **No es una falla de este firmware.** Si pasa, hay que esperar unos minutos o reiniciar el router principal.

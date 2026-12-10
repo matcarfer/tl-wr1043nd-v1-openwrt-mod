@@ -1,6 +1,6 @@
 # Transmit power
 
-**In short:** the default is 20 dBm and it can go up to 24. More power gives a bit more range, not more speed up close.
+**In short:** the default is 20 dBm and the limit is 24, though the tested device only reaches 21. More power gives a bit more range, not more speed up close.
 
 ## Changing it
 
@@ -18,6 +18,8 @@ The last command shows the resulting power (`txpower`). It is what the driver re
 | 18 | 63 |
 | 20 | 100 |
 | 24 | 251 |
+
+**On the tested device, asking for 24 gave 21 dBm** (as reported by the driver, on channel 7 at 40 MHz): raising it from 20 gains 1 dB at most there.
 
 On version 25.12.6 the limit is 20. The 24 dBm limit starts with **25.12.6-2**.
 

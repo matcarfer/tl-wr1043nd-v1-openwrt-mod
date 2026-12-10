@@ -25,6 +25,9 @@ jobs:
       - name: Configurar
         run: |
           cp -r files ow/files
+          # Tope de potencia de Argentina
+          mkdir -p ow/package/firmware/wireless-regdb/patches
+          cp parches/wireless-regdb/*.patch ow/package/firmware/wireless-regdb/patches/
           if [ "${{ matrix.destino }}" = router ]; then
             cp config.seed seed
             t=ow/target/linux/ath79/generic/target.mk
@@ -40,7 +43,7 @@ jobs:
           sed -i '/^BOARDNAME/r /tmp/f' "$t"
           grep -q low_mem "$t"
           chmod 755 ow/files/usr/bin/*
-          chmod 644 ow/files/etc/uci-defaults/90-ap
+          chmod 644 ow/files/etc/uci-defaults/90-ap ow/files/etc/ap-version
           cp seed ow/.config
           cd ow
           make defconfig

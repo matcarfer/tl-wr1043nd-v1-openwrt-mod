@@ -1,6 +1,6 @@
 <h1 align="center">TL-WR1043ND v1: access point y switch</h1>
 
-<h2 align="center"><a href="https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/releases/download/v25.12.6/wr1043nd-v1-ap-25.12.6-sysupgrade.bin">⬇ Descargar firmware 25.12.6</a></h2>
+<h2 align="center"><a href="https://github.com/matcarfer/tl-wr1043nd-v1-openwrt-mod/releases/download/v25.12.6-2/wr1043nd-v1-ap-25.12.6-2-sysupgrade.bin">⬇ Descargar firmware 25.12.6-2</a></h2>
 
 <p align="center">
   <b>Español</b> · <a href="README.md">English</a><br><br>
@@ -40,7 +40,7 @@ Hace falta que el equipo ya tenga OpenWrt. Son unos 10 minutos.
 |---|---|
 | **[Guía de uso](docs/es/GUIA.md)** | Entrar, cambiar WiFi, clave, canal, ancho, IP, y resolver problemas |
 | [Potencia](docs/es/POTENCIA.md) | Cuánta tiene, cuánta se puede y si conviene |
-| [Antes y después](docs/es/ANTES-Y-DESPUES.md) | Qué cambió respecto del OpenWrt oficial |
+| [Antes y después](docs/es/ANTES-Y-DESPUES.md) | Oficial, mod v1 y mod v2: velocidad, RAM, CPU y qué se sacó |
 | [Pruebas](docs/es/PRUEBAS.md) | Qué se probó, con resultados |
 | [Rescate](docs/es/RESCATE.md) | Si el router no arranca o no aparece |
 | [Documento técnico](docs/es/TECNICO.md) | Cómo está hecho y cómo compilarlo |

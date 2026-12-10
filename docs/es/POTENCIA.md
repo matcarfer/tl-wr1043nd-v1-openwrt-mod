@@ -1,6 +1,6 @@
 # Potencia del WiFi
 
-**Lo importante:** viene en 20 dBm y se puede subir hasta 24. Más potencia da algo más de alcance, no más velocidad de cerca.
+**Lo importante:** viene en 20 dBm y el tope es 24, aunque el equipo probado solo llega a 21. Más potencia da algo más de alcance, no más velocidad de cerca.
 
 ## Cambiarla
 
@@ -18,6 +18,8 @@ El último comando muestra la potencia que quedó (`txpower`). Es lo que informa
 | 18 | 63 |
 | 20 | 100 |
 | 24 | 251 |
+
+**En el equipo probado, al pedir 24 dio 21 dBm** (lo que informa el driver, en el canal 7 a 40 MHz): subirla desde 20 suma 1 dB como mucho.
 
 Con la versión 25.12.6 el tope es 20. Los 24 son desde la **25.12.6-2**.
 

@@ -14,12 +14,13 @@
 
 | | |
 |---|---|
+| Mod | 25.12.6-2 |
 | OpenWrt | 25.12.6, `r33311-981c978eff`, `ath79/generic` |
 | Kernel | 6.12.112 |
-| WiFi | mac80211/ath9k 6.18.55, `wpad-basic-mbedtls` |
+| WiFi | mac80211/ath9k 6.18.55, `hostapd-mini` |
 | SSH | Dropbear 2025.89 |
 
-Full list: [packages](../firmware/25.12.6-ap-packages.txt) and [build configuration](../firmware/25.12.6-ap-config.txt).
+Full list: [packages](../firmware/25.12.6-2-ap-packages.txt) and [build configuration](../firmware/25.12.6-2-ap-config.txt).
 
 ## Partitions
 
@@ -29,7 +30,7 @@ Full list: [packages](../firmware/25.12.6-ap-packages.txt) and [build configurat
 | mtd1 | `firmware` | 8000 KB | Contains the next three |
 | mtd2 | `kernel` | 1.9 MB | |
 | mtd3 | `rootfs` | 5.9 MB | SquashFS, read-only; includes `rootfs_data` |
-| mtd4 | `rootfs_data` | 3.6 MB | JFFS2: the settings |
+| mtd4 | `rootfs_data` | 4.1 MB | JFFS2: the settings |
 | mtd5 | `art` | 64 KB | WiFi calibration, unique per device. **Do not touch** |
 
 ## Network
@@ -47,13 +48,14 @@ Full list: [packages](../firmware/25.12.6-ap-packages.txt) and [build configurat
 | [`config.seed`](../config.seed) | Which packages go in and which do not |
 | [`files/etc/config/network`](../files/etc/config/network) | Network and switch |
 | [`files/etc/uci-defaults/90-ap`](../files/etc/uci-defaults/90-ap) | First boot: name, time zone, country |
+| [`parches/wireless-regdb/`](../parches/wireless-regdb/) | Transmit power limit for Argentina: 24 dBm |
 | [`files/usr/bin/wifi-ap`](../files/usr/bin/wifi-ap) | WiFi assistant |
 | [`files/usr/bin/ip-ap`](../files/usr/bin/ip-ap) | IP assistant |
 | [`emulador/`](../emulador/) | QEMU configuration and test |
 
 ## Building
 
-Actions → **Compilar** (build) → Run workflow. It took 1 h 47 min when it built two versions:
+Actions → **Compilar** (build) → Run workflow. It took about an hour:
 
 1. Downloads OpenWrt by its tag (`v25.12.6`).
 2. Copies `files/`, applies `config.seed` and adds `low_mem small_flash`, OpenWrt's settings for low-memory devices.
@@ -72,4 +74,4 @@ Actions → **Compilar** (build) → Run workflow. It took 1 h 47 min when it bu
 
 ## Source code
 
-The included programs come from OpenWrt and its projects, unmodified. Get them with the [`v25.12.6`](https://github.com/openwrt/openwrt/tree/v25.12.6) tag; their sources are at [sources.openwrt.org](https://sources.openwrt.org/). This repo rebuilds the image. The ones in `rescue/` are the official [OpenWrt 22.03.7](https://downloads.openwrt.org/releases/22.03.7/targets/ath79/generic/) images.
+The included programs come from OpenWrt and its projects, unmodified except for the [power limit](../parches/wireless-regdb/). Get them with the [`v25.12.6`](https://github.com/openwrt/openwrt/tree/v25.12.6) tag; their sources are at [sources.openwrt.org](https://sources.openwrt.org/). This repo rebuilds the image. The ones in `rescue/` are the official [OpenWrt 22.03.7](https://downloads.openwrt.org/releases/22.03.7/targets/ath79/generic/) images.

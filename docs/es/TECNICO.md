@@ -14,12 +14,13 @@
 
 | | |
 |---|---|
+| Mod | 25.12.6-2 |
 | OpenWrt | 25.12.6, `r33311-981c978eff`, `ath79/generic` |
 | Kernel | 6.12.112 |
-| WiFi | mac80211/ath9k 6.18.55, `wpad-basic-mbedtls` |
+| WiFi | mac80211/ath9k 6.18.55, `hostapd-mini` |
 | SSH | Dropbear 2025.89 |
 
-Lista completa: [paquetes](../../firmware/25.12.6-ap-packages.txt) y [configuración de compilación](../../firmware/25.12.6-ap-config.txt).
+Lista completa: [paquetes](../../firmware/25.12.6-2-ap-packages.txt) y [configuración de compilación](../../firmware/25.12.6-2-ap-config.txt).
 
 ## Particiones
 
@@ -29,7 +30,7 @@ Lista completa: [paquetes](../../firmware/25.12.6-ap-packages.txt) y [configurac
 | mtd1 | `firmware` | 8000 KB | Contiene las tres siguientes |
 | mtd2 | `kernel` | 1,9 MB | |
 | mtd3 | `rootfs` | 5,9 MB | SquashFS, solo lectura; incluye `rootfs_data` |
-| mtd4 | `rootfs_data` | 3,6 MB | JFFS2: la configuración |
+| mtd4 | `rootfs_data` | 4,1 MB | JFFS2: la configuración |
 | mtd5 | `art` | 64 KB | Calibración del WiFi, única por equipo. **No tocar** |
 
 ## Red
@@ -54,7 +55,7 @@ Lista completa: [paquetes](../../firmware/25.12.6-ap-packages.txt) y [configurac
 
 ## Compilar
 
-Actions → **Compilar** → Run workflow (tardó 1 h 47 min cuando compilaba dos versiones):
+Actions → **Compilar** → Run workflow (tarda cerca de una hora):
 
 1. Baja OpenWrt por su etiqueta (`v25.12.6`).
 2. Copia `files/`, aplica `config.seed` y agrega `low_mem small_flash`, los ajustes de OpenWrt para equipos con poca memoria.
@@ -73,4 +74,4 @@ El `sysupgrade.bin` es para instalar desde OpenWrt; el `factory.bin`, solo para 
 
 ## Código fuente
 
-Los programas incluidos son de OpenWrt y sus proyectos, sin modificaciones. Se obtienen con la etiqueta [`v25.12.6`](https://github.com/openwrt/openwrt/tree/v25.12.6); sus fuentes están en [sources.openwrt.org](https://sources.openwrt.org/). Con este repo se reconstruye la imagen. Las de `rescue/` son las oficiales de [OpenWrt 22.03.7](https://downloads.openwrt.org/releases/22.03.7/targets/ath79/generic/).
+Los programas incluidos son de OpenWrt y sus proyectos, sin modificaciones salvo el [tope de potencia](../../parches/wireless-regdb/). Se obtienen con la etiqueta [`v25.12.6`](https://github.com/openwrt/openwrt/tree/v25.12.6); sus fuentes están en [sources.openwrt.org](https://sources.openwrt.org/). Con este repo se reconstruye la imagen. Las de `rescue/` son las oficiales de [OpenWrt 22.03.7](https://downloads.openwrt.org/releases/22.03.7/targets/ath79/generic/).

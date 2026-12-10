@@ -186,7 +186,7 @@ El equipo ya tiene que tener OpenWrt. **Antes, hacé las copias de [RESCATE.md](
 1. Copialo al router:
 
    ```
-   scp -O wr1043nd-v1-ap-25.12.6-sysupgrade.bin root@IP_DEL_EQUIPO:/tmp/fw.bin
+   scp -O wr1043nd-v1-ap-25.12.6-2-sysupgrade.bin root@IP_DEL_EQUIPO:/tmp/fw.bin
    ```
 
 2. Entrá con `ssh root@IP_DEL_EQUIPO` y verificá:
@@ -199,7 +199,7 @@ El equipo ya tiene que tener OpenWrt. **Antes, hacé las copias de [RESCATE.md](
    El primero tiene que dar **exactamente** esto, y el segundo `BIEN`:
 
    ```
-   d264cfa76fb3ea9f8a12aae715f32d8c10d090787b2c90b318ba10292914ab49
+   531210bcfecd731dfd01fedcf75fb8f8fa589a2de58f0439befe5948486bf8da
    ```
 
 3. Instalá. **No cortes la luz.** Se borra la configuración:

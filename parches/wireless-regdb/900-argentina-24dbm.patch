@@ -1,0 +1,16 @@
+Argentina: 24 dBm en 2,4 GHz
+
+La Resolucion 581/2018 permite 30 dBm conducidos y 36 dBm PIRE entre 2400 y
+2483,5 MHz. Se usa 24 dBm, el maximo declarado para el TL-WR1043ND v1.
+
+--- a/db.txt
++++ b/db.txt
+@@ -106,7 +106,7 @@
+ # Source:
+ # https://www.boletinoficial.gob.ar/detalleAviso/primera/287126/20230524
+ country AR: DFS-FCC
+-	(2402 - 2482 @ 40), (20)
++	(2402 - 2482 @ 40), (24)
+ 	(5170 - 5250 @ 80), (17), AUTO-BW
+ 	(5250 - 5330 @ 80), (24), DFS, AUTO-BW
+ 	(5490 - 5730 @ 160), (24), DFS

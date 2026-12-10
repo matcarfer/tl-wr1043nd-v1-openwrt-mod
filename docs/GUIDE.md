@@ -194,7 +194,7 @@ The router must already run OpenWrt. **First, make the backups in the [rescue pl
 1. Copy it to the router:
 
    ```
-   scp -O wr1043nd-v1-ap-25.12.6-sysupgrade.bin root@ROUTER_IP:/tmp/fw.bin
+   scp -O wr1043nd-v1-ap-25.12.6-2-sysupgrade.bin root@ROUTER_IP:/tmp/fw.bin
    ```
 
 2. Log in with `ssh root@ROUTER_IP` and check it:
@@ -207,7 +207,7 @@ The router must already run OpenWrt. **First, make the backups in the [rescue pl
    The first must print **exactly** this, and the second `GOOD`:
 
    ```
-   d264cfa76fb3ea9f8a12aae715f32d8c10d090787b2c90b318ba10292914ab49
+   531210bcfecd731dfd01fedcf75fb8f8fa589a2de58f0439befe5948486bf8da
    ```
 
 3. Install it. **Do not cut the power.** The configuration is erased:
